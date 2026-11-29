@@ -12,6 +12,7 @@ export interface FolderTreeListProps {
 	disableFolderId?: string; // e.g. when moving a folder, disable itself and descendants
 	className?: string;
 	onSelect?: () => void;
+	onRequestCreate?: (parentId: string | null) => void;
 }
 
 export const FolderTreeList: React.FC<FolderTreeListProps> = ({
@@ -20,6 +21,7 @@ export const FolderTreeList: React.FC<FolderTreeListProps> = ({
 	disableFolderId,
 	className,
 	onSelect,
+	onRequestCreate,
 }) => {
 	const { t } = useTranslation();
 	const { user } = useAuth();
@@ -40,6 +42,10 @@ export const FolderTreeList: React.FC<FolderTreeListProps> = ({
 	) => {
 		e.stopPropagation();
 		e.preventDefault();
+		if (onRequestCreate) {
+			onRequestCreate(parentId);
+			return;
+		}
 		setCreateDialogParentId(parentId);
 		setCreateDialogOpen(true);
 		if (parentId) {

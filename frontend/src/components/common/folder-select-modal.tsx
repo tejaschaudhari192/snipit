@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Folder, ChevronDown, Loader2 } from "lucide-react";
+import { Folder, ChevronDown, Loader2, ArrowLeft } from "lucide-react";
 import { cn } from "cn";
 import {
 	Dialog,
@@ -9,6 +9,7 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { FolderTreeList } from "@/components/common/folder-tree-list";
+import { FolderForm } from "@/components/profile/folder-form";
 import { useAuth } from "@/context/AuthContext";
 import { useFolders } from "@/context/FolderContext";
 import type { FolderData } from "@/types";
@@ -28,10 +29,15 @@ export function FolderSelectModal({
 }: FolderSelectModalProps) {
 	const { t } = useTranslation();
 	const { user } = useAuth();
-	const { loadTree, loadingTree, hasLoadedTree } = useFolders();
+	const { loadTree, loadingTree, hasLoadedTree, createFolder } = useFolders();
 	const [open, setOpen] = useState(false);
+	const [creatingParentId, setCreatingParentId] = useState<
+		string | null | undefined
+	>(undefined);
+	const [isCreating, setIsCreating] = useState(false);
 
 	const handleOpen = () => {
+		setCreatingParentId(undefined);
 		setOpen(true);
 		if (user && !hasLoadedTree && !loadingTree) {
 			loadTree();
@@ -55,7 +61,11 @@ export function FolderSelectModal({
 					<Folder
 						className="w-4 h-4 shrink-0"
 						style={{
-							color: selectedFolder?.color || "currentColor",
+							color:
+								selectedFolder?.color || "var(--color-primary)",
+							fill: selectedFolder?.color
+								? `${selectedFolder.color}20`
+								: undefined,
 						}}
 					/>
 					<span className="truncate">
@@ -71,21 +81,72 @@ export function FolderSelectModal({
 				)}
 			</button>
 
-			<Dialog open={open} onOpenChange={setOpen}>
+			<Dialog
+				open={open}
+				onOpenChange={(val) => {
+					setOpen(val);
+					if (!val) setCreatingParentId(undefined);
+				}}
+			>
 				<DialogContent className="sm:max-w-lg">
 					<DialogHeader>
 						<DialogTitle className="flex items-center gap-2 text-base">
-							<Folder className="w-4 h-4 text-primary" />
-							{t("tools.password_manager.folder")}
+							{creatingParentId !== undefined ? (
+								<button
+									type="button"
+									onClick={() =>
+										setCreatingParentId(undefined)
+									}
+									className="p-1 -ml-1 rounded-md hover:bg-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+								>
+									<ArrowLeft className="w-4 h-4" />
+								</button>
+							) : (
+								<Folder className="w-4 h-4 text-primary" />
+							)}
+							<span>
+								{creatingParentId !== undefined
+									? t("folders.create_new")
+									: t("tools.password_manager.folder")}
+							</span>
 						</DialogTitle>
 					</DialogHeader>
-					<div className="max-h-[60vh] overflow-y-auto py-2">
-						<FolderTreeList
-							folderId={folderId}
-							setFolderId={setFolderId}
-							onSelect={() => setOpen(false)}
+
+					{creatingParentId !== undefined ? (
+						<FolderForm
+							submitLabel={t("folders.create")}
+							disabled={isCreating}
+							onCancel={() => setCreatingParentId(undefined)}
+							onSubmit={async (name, color) => {
+								setIsCreating(true);
+								try {
+									const created = await createFolder(
+										name,
+										creatingParentId ?? null,
+										color,
+									);
+									if (created?._id) {
+										setFolderId?.(created._id);
+									}
+									setCreatingParentId(undefined);
+								} finally {
+									setIsCreating(false);
+								}
+							}}
 						/>
-					</div>
+					) : (
+						<div className="max-h-[60vh] overflow-y-auto py-2">
+							<FolderTreeList
+								folderId={folderId}
+								setFolderId={setFolderId}
+								onSelect={() => setOpen(false)}
+								onRequestCreate={(pId) => {
+									setCreatingParentId(pId);
+								}}
+								className="max-h-none"
+							/>
+						</div>
+					)}
 				</DialogContent>
 			</Dialog>
 		</>
