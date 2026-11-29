@@ -123,7 +123,12 @@ export default function PasswordList({
 				(!item.itemType && activeFilter === "login")
 			);
 		});
-	}, [vault?.items, activeFilter, sharedCollections]);
+	}, [
+		vault?.items,
+		activeFilter,
+		sharedCollections,
+		activeFolder?.collectionId,
+	]);
 
 	const searchFiltered = useMemo(() => {
 		return searchVaultItems(categoryFiltered, searchQuery, folders);

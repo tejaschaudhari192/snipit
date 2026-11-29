@@ -68,10 +68,10 @@ export const FolderTreeList: React.FC<FolderTreeListProps> = ({
 					onSelect?.();
 				}}
 				className={cn(
-					"w-full text-left px-3 py-2 rounded-lg text-xs font-bold flex items-center justify-between cursor-pointer transition-colors duration-150 group/item",
+					"w-full text-left px-3 py-2 rounded-md text-sm flex items-center justify-between cursor-pointer transition-colors group/item",
 					!folderId
-						? "bg-primary/10 text-primary"
-						: "text-foreground/80 hover:bg-primary/5 hover:text-primary",
+						? "bg-accent text-accent-foreground font-medium"
+						: "text-foreground hover:bg-accent/50 hover:text-accent-foreground",
 				)}
 			>
 				<div className="flex items-center gap-2">
@@ -129,10 +129,10 @@ export const FolderTreeList: React.FC<FolderTreeListProps> = ({
 								}
 							}}
 							className={cn(
-								"w-full text-left py-2 pr-3 rounded-lg text-xs font-bold flex items-center justify-between transition-colors duration-150 group/item",
+								"w-full text-left py-2 pr-3 rounded-md text-sm flex items-center justify-between transition-colors group/item",
 								isSelected
-									? "bg-primary/10 text-primary font-bold"
-									: "text-foreground/80 hover:bg-primary/5 hover:text-primary",
+									? "bg-accent text-accent-foreground font-medium"
+									: "text-foreground hover:bg-accent/50 hover:text-accent-foreground",
 								disabled &&
 									"opacity-50 cursor-not-allowed hover:bg-transparent hover:text-foreground/80",
 							)}
@@ -164,13 +164,13 @@ export const FolderTreeList: React.FC<FolderTreeListProps> = ({
 								</div>
 
 								<Folder
-									className="w-3.5 h-3.5 shrink-0"
+									className="w-4 h-4 shrink-0"
 									style={{
 										color:
-											f.color ||
-											(isSelected
-												? "currentColor"
-												: "var(--color-primary)"),
+											f.color || "var(--color-primary)",
+										fill: f.color
+											? `${f.color}20`
+											: "var(--color-primary-10)",
 									}}
 								/>
 								<span className="truncate">{f.name}</span>

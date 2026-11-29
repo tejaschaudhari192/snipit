@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import {
 	LogIn,
@@ -7,9 +7,7 @@ import {
 	Settings,
 	Tag,
 	Folder,
-	ChevronDown,
 	HelpCircle,
-	Loader2,
 } from "lucide-react";
 import { cn } from "cn";
 import { LockedSettingWrapper } from "@/components/common/locked-setting-wrapper";
@@ -21,12 +19,7 @@ import {
 } from "@/components/ui/tooltip";
 
 import { Switch } from "@/components/ui/switch";
-import {
-	Popover,
-	PopoverTrigger,
-	PopoverContent,
-} from "@/components/ui/popover";
-import { FolderTreeList } from "@/components/common/folder-tree-list";
+import { FolderSelectModal } from "@/components/common/folder-select-modal";
 import { PasswordInput } from "@/components/common/password-input";
 import { CardSkeleton, TextSkeleton } from "@/components/common/skeletons";
 import { IdTypeTabs } from "@/components/home/paste-dialog/id-type-tabs";
@@ -176,8 +169,7 @@ export const AdvancedConfigGrid = ({
 	const { t } = useTranslation();
 	const { user } = useAuth();
 	const navigate = useNavigate();
-	const { folders, loadTree, loadingTree, hasLoadedTree } = useFolders();
-	const [folderPopoverOpen, setFolderPopoverOpen] = useState(false);
+	const { folders } = useFolders();
 
 	const isIdDisabled = disabled || (!isOwner && !isAdmin);
 	const tooltipText =
@@ -220,62 +212,12 @@ export const AdvancedConfigGrid = ({
 						icon={Folder}
 						label={t("tools.password_manager.folder")}
 					/>
-					<Popover
-						open={folderPopoverOpen}
-						onOpenChange={(open) => {
-							setFolderPopoverOpen(open);
-							if (
-								open &&
-								user &&
-								!hasLoadedTree &&
-								!loadingTree
-							) {
-								loadTree();
-							}
-						}}
-					>
-						<PopoverTrigger
-							className={cn(
-								"w-full h-11 px-3.5 rounded-xl border border-border/50 text-xs font-bold flex items-center justify-between cursor-pointer transition-colors duration-200 outline-none",
-								selectedFolder
-									? "bg-primary/10 border-primary/40 text-primary hover:border-primary/60"
-									: "bg-background/60 text-foreground/80 hover:border-primary/45 focus:border-primary/50",
-							)}
-						>
-							<div className="flex items-center gap-2 min-w-0">
-								<Folder
-									className="w-3.5 h-3.5 shrink-0"
-									style={{
-										color:
-											selectedFolder?.color ||
-											(selectedFolder
-												? "currentColor"
-												: "var(--color-primary)"),
-									}}
-								/>
-								<span className="truncate">
-									{selectedFolder
-										? selectedFolder.name
-										: t("profile.root_no_folder")}
-								</span>
-							</div>
-							{loadingTree ? (
-								<Loader2 className="w-3.5 h-3.5 text-primary animate-spin shrink-0" />
-							) : (
-								<ChevronDown className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-							)}
-						</PopoverTrigger>
-						<PopoverContent
-							align="start"
-							className="w-[--radix-popover-trigger-width] p-1 bg-popover/90 backdrop-blur-xl border border-border/50 rounded-xl shadow-xl z-50"
-						>
-							<FolderTreeList
-								folderId={folderId}
-								setFolderId={setFolderId}
-								onSelect={() => setFolderPopoverOpen(false)}
-							/>
-						</PopoverContent>
-					</Popover>
+					<FolderSelectModal
+						folderId={folderId}
+						setFolderId={setFolderId}
+						selectedFolder={selectedFolder}
+						disabled={disabled}
+					/>
 				</div>
 			</div>
 
