@@ -101,7 +101,7 @@ class AuthService {
 		const payload = ticket.getPayload();
 		if (!payload) throw new Error("INVALID_ID_TOKEN");
 
-		const { sub: googleId, email, name } = payload;
+		const { sub: googleId, email, name, picture } = payload;
 		if (!email) throw new Error("EMAIL_NOT_PROVIDED");
 
 		let user = await User.findOne({ $or: [{ googleId }, { email }] });
@@ -113,10 +113,25 @@ class AuthService {
 			if (existingUsername) {
 				username = `${username}${Math.floor(Math.random() * 1000)}`;
 			}
-			user = await User.create({ username, email, googleId });
-		} else if (!user.googleId) {
-			user.googleId = googleId;
-			await user.save();
+			user = await User.create({
+				username,
+				email,
+				googleId,
+				avatar: picture,
+			});
+		} else {
+			let updated = false;
+			if (!user.googleId) {
+				user.googleId = googleId;
+				updated = true;
+			}
+			if (!user.avatar && picture) {
+				user.avatar = picture;
+				updated = true;
+			}
+			if (updated) {
+				await user.save();
+			}
 		}
 
 		return user;
