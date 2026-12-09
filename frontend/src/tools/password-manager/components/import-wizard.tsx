@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { CheckCircle2, FileUp, Loader2, ShieldCheck } from "lucide-react";
 import {
 	Dialog,
 	DialogContent,
@@ -7,6 +8,13 @@ import {
 	DialogTitle,
 	DialogDescription,
 } from "@/components/ui/dialog";
+import {
+	Trace,
+	TraceLine,
+	TraceIcon,
+	TraceTitle,
+	TraceDescription,
+} from "@/components/ui/trace";
 import type {
 	ParsedImportItem,
 	DuplicateStrategy,
@@ -130,6 +138,57 @@ export default function ImportWizard({ isOpen, onClose }: ImportWizardProps) {
 						{t("tools.password_manager.import.description")}
 					</DialogDescription>
 				</DialogHeader>
+				<div className="px-6 py-2.5 border-b border-pm-border bg-muted/20">
+					<Trace className="gap-1">
+						<TraceLine className="py-1">
+							<TraceIcon>
+								{step !== "FILE_SELECT" ? (
+									<CheckCircle2 className="text-emerald-500" />
+								) : (
+									<FileUp className="text-primary" />
+								)}
+							</TraceIcon>
+							<TraceTitle>
+								{t(
+									"tools.password_manager.import.select_file_title",
+									{
+										defaultValue: "Parse Import File",
+									},
+								)}
+							</TraceTitle>
+							{parsedItems.length > 0 && (
+								<TraceDescription>
+									{parsedItems.length}
+								</TraceDescription>
+							)}
+						</TraceLine>
+						<TraceLine className="py-1">
+							<TraceIcon>
+								{step === "DONE" ? (
+									<CheckCircle2 className="text-emerald-500" />
+								) : step === "ONE_BY_ONE" ||
+								  step === "BULK_IMPORT" ? (
+									<Loader2 className="animate-spin text-primary" />
+								) : (
+									<ShieldCheck />
+								)}
+							</TraceIcon>
+							<TraceTitle>
+								{t(
+									"tools.password_manager.import.importing_title",
+									{
+										defaultValue: "Encrypt & Sync to Vault",
+									},
+								)}
+							</TraceTitle>
+							{step === "DONE" && (
+								<TraceDescription>
+									{importedCount} / {parsedItems.length}
+								</TraceDescription>
+							)}
+						</TraceLine>
+					</Trace>
+				</div>
 				<div className="flex-1 overflow-y-auto">{renderStep()}</div>
 			</DialogContent>
 		</Dialog>

@@ -27,6 +27,14 @@ import {
 	getCardMetadata,
 } from "@/tools/password-manager/types";
 import { ItemAvatar } from "./item-avatar";
+import {
+	CodeBlock,
+	CodeBlockHeader,
+	CodeBlockTitle,
+	CodeBlockActions,
+	CodeBlockCopyButton,
+	CodeBlockContent,
+} from "@/components/ui/code-block";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SchemaFieldRenderer } from "./detail-fields/schema-field-renderer";
 import { CustomFieldRenderer } from "./detail-fields/custom-field-renderer";
@@ -451,12 +459,37 @@ export default function PasswordDetail({
 							{/* Notes */}
 							{item.notes && (
 								<div className="pt-2">
-									<Label className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground mb-2 block">
-										{t("tools.password_detail_notes_label")}
-									</Label>
-									<p className="text-[14px] leading-relaxed text-foreground/90 whitespace-pre-wrap wrap-break-word bg-background/50 p-4 rounded-xl border border-border/50">
-										{item.notes}
-									</p>
+									{item.itemType === "credfile" ||
+									item.itemType === "apikey" ? (
+										<CodeBlock>
+											<CodeBlockHeader>
+												<CodeBlockTitle>
+													{t(
+														"tools.password_detail_notes_label",
+													)}
+												</CodeBlockTitle>
+												<CodeBlockActions>
+													<CodeBlockCopyButton
+														value={item.notes}
+													/>
+												</CodeBlockActions>
+											</CodeBlockHeader>
+											<CodeBlockContent className="max-h-72 overflow-y-auto">
+												{item.notes}
+											</CodeBlockContent>
+										</CodeBlock>
+									) : (
+										<>
+											<Label className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground mb-2 block">
+												{t(
+													"tools.password_detail_notes_label",
+												)}
+											</Label>
+											<p className="text-[14px] leading-relaxed text-foreground/90 whitespace-pre-wrap wrap-break-word bg-background/50 p-4 rounded-xl border border-border/50">
+												{item.notes}
+											</p>
+										</>
+									)}
 								</div>
 							)}
 
