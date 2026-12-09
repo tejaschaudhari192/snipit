@@ -18,6 +18,14 @@ import { Spinner } from "@/components/ui/spinner";
 import { GifLoader } from "@/components/common/gif-loader";
 import { AnimatedBorderButton } from "@/components/ui/animated-border-button";
 import { ShinyText } from "@/components/ui/shiny-text";
+import {
+	CodeBlock,
+	CodeBlockHeader,
+	CodeBlockTitle,
+	CodeBlockActions,
+	CodeBlockCopyButton,
+	CodeBlockContent,
+} from "@/components/ui/code-block";
 
 export interface AiWriterDialogProps {
 	isOpen: boolean;
@@ -234,14 +242,19 @@ export const AiWriterDialog = ({
 					)}
 
 					{result && !isLoading && (
-						<div className="flex flex-col gap-2 mt-1">
-							<span className="text-xs font-semibold text-muted-foreground tracking-wider">
-								{t("ai_dialog.preview")}
-							</span>
-							<div className="p-3 bg-muted/50 rounded-md border border-border/50 text-sm max-h-62.5 overflow-y-auto whitespace-pre-wrap font-mono">
+						<CodeBlock className="mt-1">
+							<CodeBlockHeader>
+								<CodeBlockTitle>
+									{t("ai_dialog.preview")}
+								</CodeBlockTitle>
+								<CodeBlockActions>
+									<CodeBlockCopyButton value={result} />
+								</CodeBlockActions>
+							</CodeBlockHeader>
+							<CodeBlockContent className="max-h-62.5 overflow-y-auto">
 								{result}
-							</div>
-						</div>
+							</CodeBlockContent>
+						</CodeBlock>
 					)}
 				</div>
 
