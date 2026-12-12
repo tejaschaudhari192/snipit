@@ -27,6 +27,7 @@ import {
 	getCardMetadata,
 } from "@/tools/password-manager/types";
 import { ItemAvatar } from "./item-avatar";
+import { CredFilePreview } from "./credfile-preview";
 import {
 	CodeBlock,
 	CodeBlockHeader,
@@ -455,6 +456,15 @@ export default function PasswordDetail({
 									/>
 								);
 							})}
+
+							{/* CredFile inline CodeBlock preview */}
+							{item.itemType === "credfile" &&
+								item.attachments &&
+								item.attachments.length > 0 && (
+									<CredFilePreview
+										attachment={item.attachments[0]}
+									/>
+								)}
 
 							{/* Notes */}
 							{item.notes && (

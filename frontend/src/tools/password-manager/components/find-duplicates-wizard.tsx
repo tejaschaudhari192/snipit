@@ -12,6 +12,14 @@ import { Button } from "@/components/ui/button";
 import { CopyX, CheckCircle, Merge } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 import type { PasswordItem } from "@/tools/password-manager/types";
+import { CheckCircle2, Loader2, Search } from "lucide-react";
+import {
+	Trace,
+	TraceLine,
+	TraceIcon,
+	TraceTitle,
+	TraceDescription,
+} from "@/components/ui/trace";
 import { useAppDispatch } from "@/tools/password-manager/store";
 import { MergeItemsModal } from "./merge-items-modal";
 import { deleteItem } from "@/tools/password-manager/store/thunks";
@@ -238,6 +246,53 @@ export function FindDuplicatesWizard({
 							{t("tools.password_manager.find_duplicates_desc")}
 						</DialogDescription>
 					</DialogHeader>
+
+					<div className="py-2 border-y border-border/60">
+						<Trace className="gap-1">
+							<TraceLine className="py-1">
+								<TraceIcon>
+									{isAnalyzing ? (
+										<Loader2 className="animate-spin text-primary" />
+									) : (
+										<CheckCircle2 className="text-emerald-500" />
+									)}
+								</TraceIcon>
+								<TraceTitle>
+									{t(
+										"tools.password_manager.analyzing_duplicates",
+									)}
+								</TraceTitle>
+								{!isAnalyzing && (
+									<TraceDescription>
+										{items.length}
+									</TraceDescription>
+								)}
+							</TraceLine>
+							<TraceLine className="py-1">
+								<TraceIcon>
+									{isFinished ? (
+										<CheckCircle2 className="text-emerald-500" />
+									) : isAnalyzing ? (
+										<Search />
+									) : (
+										<CopyX className="text-primary" />
+									)}
+								</TraceIcon>
+								<TraceTitle>
+									{t(
+										"tools.password_manager.duplicates_resolved",
+									)}
+								</TraceTitle>
+								{!isAnalyzing && (
+									<TraceDescription>
+										{autoMergedCount} /{" "}
+										{conflictGroups.length +
+											autoMergedCount}
+									</TraceDescription>
+								)}
+							</TraceLine>
+						</Trace>
+					</div>
 
 					{renderContent()}
 

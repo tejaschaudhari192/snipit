@@ -12,6 +12,14 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle, MailWarning, ArrowRight } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 import type { PasswordItem } from "@/tools/password-manager/types";
+import { CheckCircle2, Loader2, Sparkles } from "lucide-react";
+import {
+	Trace,
+	TraceLine,
+	TraceIcon,
+	TraceTitle,
+	TraceDescription,
+} from "@/components/ui/trace";
 import { useAppDispatch } from "@/tools/password-manager/store";
 import { persistItem } from "@/tools/password-manager/store/thunks";
 
@@ -223,6 +231,51 @@ export function FieldCleanerWizard({
 						{t("tools.password_manager.clean_fields_desc")}
 					</DialogDescription>
 				</DialogHeader>
+
+				<div className="py-2 border-y border-border/60">
+					<Trace className="gap-1">
+						<TraceLine className="py-1">
+							<TraceIcon>
+								{isAnalyzing ? (
+									<Loader2 className="animate-spin text-primary" />
+								) : (
+									<CheckCircle2 className="text-emerald-500" />
+								)}
+							</TraceIcon>
+							<TraceTitle>
+								{t("tools.password_manager.clean_fields")}
+							</TraceTitle>
+							{!isAnalyzing && (
+								<TraceDescription>
+									{issues.length}
+								</TraceDescription>
+							)}
+						</TraceLine>
+						<TraceLine className="py-1">
+							<TraceIcon>
+								{isFinished ? (
+									<CheckCircle2 className="text-emerald-500" />
+								) : (
+									<Sparkles
+										className={
+											isAnalyzing ? "" : "text-primary"
+										}
+									/>
+								)}
+							</TraceIcon>
+							<TraceTitle>
+								{t(
+									"tools.password_manager.dashboard_view.action",
+								)}
+							</TraceTitle>
+							{!isAnalyzing && (
+								<TraceDescription>
+									{fixedCount} / {issues.length}
+								</TraceDescription>
+							)}
+						</TraceLine>
+					</Trace>
+				</div>
 
 				{renderContent()}
 
