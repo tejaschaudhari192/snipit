@@ -375,7 +375,10 @@
         "one_by_one": "One By One",
         "one_by_one_desc": "One By One Desc",
         "snipit_json": "Snipit Vault (JSON)",
-        "snipit_export_desc": "Please select your Snipit Vault JSON export file"
+        "snipit_export_desc": "Please select your Snipit Vault JSON export file",
+        "select_file_title": "Parse Import File",
+        "importing_title": "Encrypt & Sync to Vault",
+        "more_items": "+{{count}} more"
       },
       "export_action": "Export JSON",
       "export_btn": "Export",
@@ -557,7 +560,8 @@
       "select_folder": "Select folder...",
       "search_or_create_folder": "Search or create folder...",
       "no_folders_found": "No folders found",
-      "create_folder_named": "Create folder \"{{name}}\""
+      "create_folder_named": "Create folder \"{{name}}\"",
+      "password_copied": "Password copied to clipboard"
     },
     "password_generator": {
       "title": "Password Generator",

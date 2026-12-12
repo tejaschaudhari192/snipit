@@ -325,7 +325,9 @@
         "importing": "درآمد کر رہا ہے...",
         "stop": "رک جاؤ",
         "snipit_json": "سنیپٹ والٹ (JSON)",
-        "snipit_export_desc": "براہ کرم اپنی سنیپٹ والٹ JSON برآمد فائل منتخب کریں"
+        "snipit_export_desc": "براہ کرم اپنی سنیپٹ والٹ JSON برآمد فائل منتخب کریں",
+        "select_file_title": "Parse Import File",
+        "importing_title": "Encrypt & Sync to Vault"
       },
       "username": "صارف نام",
       "password": "پاس ورڈ",
@@ -558,7 +560,8 @@
           "critical_desc": "سیکیورٹی خلاف ورزیوں سے بچنے کے لیے فوری طور پر پاس ورڈ تبدیل کرنے کی سفارش کی جاتی ہے۔"
         }
       },
-      "shared": "Shared"
+      "shared": "Shared",
+      "password_copied": "Password copied to clipboard"
     },
     "password_generator": {
       "title": "پاس ورڈ جنریٹر",

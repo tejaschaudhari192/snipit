@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { copyToClipboard } from "@/utils/content";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
 import { usePasswordStrength } from "@/hooks/use-password-strength";
@@ -47,7 +48,7 @@ export default function VaultOnboarding({
 
 	const handleCopy = useCallback(async () => {
 		if (!recoveryMnemonic) return;
-		await navigator.clipboard.writeText(recoveryMnemonic);
+		await copyToClipboard(recoveryMnemonic);
 		toast.add({
 			title: t("tools.password_manager.recovery.copied"),
 			type: "success",

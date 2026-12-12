@@ -325,7 +325,9 @@
         "importing": "આયાત કરી રહ્યું છે...",
         "stop": "રોકો",
         "snipit_json": "સ્નિપિટ વૉલ્ટ (JSON)",
-        "snipit_export_desc": "કૃપા કરીને તમારી સ્નિપિટ વૉલ્ટ JSON નિકાસ ફાઇલ પસંદ કરો"
+        "snipit_export_desc": "કૃપા કરીને તમારી સ્નિપિટ વૉલ્ટ JSON નિકાસ ફાઇલ પસંદ કરો",
+        "select_file_title": "Parse Import File",
+        "importing_title": "Encrypt & Sync to Vault"
       },
       "username": "વપરાશકર્તા નામ",
       "password": "પાસવર્ડ",
@@ -558,7 +560,8 @@
           "critical_desc": "ઉલ્લંઘન ઘટાડવા માટે તાત્કાલિક પાસવર્ડ અપડેટની ભલામણ કરવામાં આવે છે."
         }
       },
-      "shared": "Shared"
+      "shared": "Shared",
+      "password_copied": "Password copied to clipboard"
     },
     "password_generator": {
       "title": "પાસવર્ડ જનરેટર",

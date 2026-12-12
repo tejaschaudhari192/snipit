@@ -325,7 +325,9 @@
         "importing": "இறக்குமதி செய்கிறது...",
         "stop": "நிறுத்து",
         "snipit_json": "ஸ்னிபிட் வால்ட் (JSON)",
-        "snipit_export_desc": "உங்கள் ஸ்னிபிட் வால்ட் JSON ஏற்றுமதி கோப்பைத் தேர்ந்தெடுக்கவும்"
+        "snipit_export_desc": "உங்கள் ஸ்னிபிட் வால்ட் JSON ஏற்றுமதி கோப்பைத் தேர்ந்தெடுக்கவும்",
+        "select_file_title": "Parse Import File",
+        "importing_title": "Encrypt & Sync to Vault"
       },
       "username": "பயனர் பெயர்",
       "password": "கடவுச்சொல்",
@@ -558,7 +560,8 @@
           "critical_desc": "பாதுகாப்பு மீறல்களைத் தவிர்க்க உடனடியாக கடவுச்சொற்களை மாற்ற பரிந்துரைக்கப்படுகிறது."
         }
       },
-      "shared": "Shared"
+      "shared": "Shared",
+      "password_copied": "Password copied to clipboard"
     },
     "password_generator": {
       "title": "கடவுச்சொல் ஜெனரேட்டர்",

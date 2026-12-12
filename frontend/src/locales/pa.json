@@ -325,7 +325,9 @@
         "importing": "ਆਯਾਤ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...",
         "stop": "ਰੂਕੋ",
         "snipit_json": "ਸਨਿਪਿਟ ਵਾਲਟ (JSON)",
-        "snipit_export_desc": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਸਨਿਪਿਟ ਵਾਲਟ JSON ਨਿਰਯਾਤ ਫਾਈਲ ਚੁਣੋ"
+        "snipit_export_desc": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਸਨਿਪਿਟ ਵਾਲਟ JSON ਨਿਰਯਾਤ ਫਾਈਲ ਚੁਣੋ",
+        "select_file_title": "Parse Import File",
+        "importing_title": "Encrypt & Sync to Vault"
       },
       "username": "ਯੂਜ਼ਰਨੇਮ",
       "password": "ਪਾਸਵਰਡ",
@@ -558,7 +560,8 @@
           "critical_desc": "ਸੁਰੱਖਿਆ ਖਾਮੀਆਂ ਤੋਂ ਬਚਣ ਲਈ ਤੁਰੰਤ ਪਾਸਵਰਡ ਬਦਲਣ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।"
         }
       },
-      "shared": "Shared"
+      "shared": "Shared",
+      "password_copied": "Password copied to clipboard"
     },
     "password_generator": {
       "title": "ਪਾਸਵਰਡ ਜਨਰੇਟਰ",

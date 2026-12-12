@@ -325,7 +325,9 @@
         "importing": "आयात किया जा रहा है...",
         "stop": "रुकना",
         "snipit_json": "स्निपिट वॉल्ट (JSON)",
-        "snipit_export_desc": "कृपया अपनी स्निपिट वॉल्ट JSON निर्यात फ़ाइल चुनें"
+        "snipit_export_desc": "कृपया अपनी स्निपिट वॉल्ट JSON निर्यात फ़ाइल चुनें",
+        "select_file_title": "Parse Import File",
+        "importing_title": "Encrypt & Sync to Vault"
       },
       "username": "उपयोगकर्ता नाम",
       "password": "पासवर्ड",
@@ -558,7 +560,8 @@
           "critical_desc": "सुरक्षा उल्लंघनों से बचने के लिए तत्काल पासवर्ड बदलने की सलाह दी जाती है।"
         }
       },
-      "shared": "Shared"
+      "shared": "Shared",
+      "password_copied": "Password copied to clipboard"
     },
     "password_generator": {
       "title": "पासवर्ड जेनरेटर",

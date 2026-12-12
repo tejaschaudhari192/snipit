@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { MoreVertical, Pencil, Copy, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { copyToClipboard } from "@/utils/content";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -54,7 +55,10 @@ export function ItemActions({
 					onClick={(e) => {
 						e.stopPropagation();
 						if (item.password) {
-							navigator.clipboard.writeText(item.password);
+							void copyToClipboard(
+								item.password,
+								t("tools.password_manager.password_copied"),
+							);
 						}
 					}}
 					disabled={!item.password}

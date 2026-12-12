@@ -324,7 +324,9 @@
         "importing": "Importieren...",
         "stop": "Stoppen",
         "snipit_json": "Snipit Vault (JSON)",
-        "snipit_export_desc": "Bitte wählen Sie Ihre Snipit Vault JSON-Exportdatei aus"
+        "snipit_export_desc": "Bitte wählen Sie Ihre Snipit Vault JSON-Exportdatei aus",
+        "select_file_title": "Parse Import File",
+        "importing_title": "Encrypt & Sync to Vault"
       },
       "username": "Benutzername",
       "password": "Passwort",
@@ -557,7 +559,8 @@
           "critical_desc": "Sofortige Passwortaktualisierungen werden empfohlen, um Verstöße einzudämmen."
         }
       },
-      "shared": "Shared"
+      "shared": "Shared",
+      "password_copied": "Password copied to clipboard"
     },
     "password_generator": {
       "title": "Passwort-Generator",

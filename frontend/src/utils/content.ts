@@ -35,9 +35,20 @@ export function detectContentMode(
 /**
  * Copy text to clipboard helper
  */
-export async function copyToClipboard(text: string): Promise<boolean> {
+export async function copyToClipboard(
+	text: string,
+	successMessage?: string,
+): Promise<boolean> {
+	if (!text) return false;
 	try {
 		await navigator.clipboard.writeText(text);
+		if (successMessage) {
+			const { toast } = await import("@/components/ui/toast");
+			toast.add({
+				title: successMessage,
+				type: "success",
+			});
+		}
 		return true;
 	} catch (err) {
 		console.error("Failed to copy: ", err);

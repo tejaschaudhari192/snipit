@@ -10,6 +10,8 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Folder, ArrowDown, ArrowUp, Users } from "lucide-react";
+import { CopyButton } from "@/components/ui/shadcn-io/copy-button";
+import { toast } from "@/components/ui/toast";
 import { cn } from "cn";
 import { ItemContent, ItemTitle, ItemDescription } from "@/components/ui/item";
 import {
@@ -21,9 +23,8 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { ItemAvatar } from "./item-avatar";
-import { ItemActions } from "./item-actions";
-import { useAppSelector } from "@/tools/password-manager/store";
-import { selectCollectionRolesMap } from "@/tools/password-manager/store/password-slice";
+// ItemActions removed in favor of quick copy button
+// unused store imports removed
 import type {
 	PasswordItem,
 	Folder as FolderType,
@@ -63,12 +64,9 @@ export function PasswordTable({
 	rowSelection,
 	onRowSelectionChange,
 	onSelect,
-	onEdit,
-	onDelete,
 	visibleCount,
 }: PasswordTableProps) {
 	const { t } = useTranslation();
-	const collectionRoles = useAppSelector(selectCollectionRolesMap);
 
 	const columns = useMemo(() => {
 		const columnHelper = createColumnHelper<PasswordItem>();
@@ -238,24 +236,33 @@ export function PasswordTable({
 				id: "actions",
 				cell: ({ row }) => {
 					const item = row.original;
-					const role = item.collectionId
-						? collectionRoles[item.collectionId]
-						: null;
-					const isReadOnly = role === "viewer";
+					if (!item.password) return null;
 					return (
 						<div className="text-right flex justify-end">
-							<ItemActions
-								item={item}
-								onEdit={onEdit}
-								onDelete={onDelete}
-								isReadOnly={isReadOnly}
+							<CopyButton
+								content={item.password}
+								variant="ghost"
+								size="sm"
+								onClick={(e) => e.stopPropagation()}
+								onCopy={() =>
+									toast.add({
+										title: t(
+											"tools.password_manager.password_copied",
+										),
+										type: "success",
+									})
+								}
+								title={t(
+									"tools.password_manager.copy_password",
+								)}
+								className="h-7 w-7 p-0 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-foreground"
 							/>
 						</div>
 					);
 				},
 			}),
 		];
-	}, [t, folders, onEdit, onDelete, collectionRoles]);
+	}, [t, folders]);
 
 	const table = useReactTable({
 		data,

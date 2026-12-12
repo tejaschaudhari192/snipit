@@ -325,7 +325,9 @@
         "importing": "ഇറക്കുമതി ചെയ്യുന്നു...",
         "stop": "നിർത്തുക",
         "snipit_json": "സ്നിപിറ്റ് വോൾട്ട് (JSON)",
-        "snipit_export_desc": "നിങ്ങളുടെ സ്നിപിറ്റ് വോൾട്ട് JSON കയറ്റുമതി ഫയൽ തിരഞ്ഞെടുക്കുക"
+        "snipit_export_desc": "നിങ്ങളുടെ സ്നിപിറ്റ് വോൾട്ട് JSON കയറ്റുമതി ഫയൽ തിരഞ്ഞെടുക്കുക",
+        "select_file_title": "Parse Import File",
+        "importing_title": "Encrypt & Sync to Vault"
       },
       "username": "ഉപയോക്തൃനാമം",
       "password": "രഹസ്യവാക്ക്",
@@ -558,7 +560,8 @@
           "critical_desc": "സുരക്ഷാ വീഴ്ചകൾ തടയുന്നതിന് ഉടനടി പാസ്‌വേഡ് മാറ്റാൻ ശുപാർശ ചെയ്യുന്നു."
         }
       },
-      "shared": "Shared"
+      "shared": "Shared",
+      "password_copied": "Password copied to clipboard"
     },
     "password_generator": {
       "title": "പാസ്‌വേഡ് ജനറേറ്റർ",

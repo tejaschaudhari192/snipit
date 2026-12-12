@@ -371,7 +371,10 @@
         "one_by_one": "एकैकेन",
         "one_by_one_desc": "एकैकेन वर्णन",
         "snipit_json": "स्निपिट् वॉल्ट् (JSON)",
-        "snipit_export_desc": "कृपया स्वस्य चयनं कुर्वन्तु Snipit Vault JSON निर्यातसञ्चिका"
+        "snipit_export_desc": "कृपया स्वस्य चयनं कुर्वन्तु Snipit Vault JSON निर्यातसञ्चिका",
+        "select_file_title": "Parse Import File",
+        "importing_title": "Encrypt & Sync to Vault",
+        "more_items": "+{{count}} more"
       },
       "export_action": "निर्यात JSON",
       "export_btn": "निर्यात",
@@ -558,7 +561,8 @@
           "critical_desc": "सुरक्षाभङ्गं निवारयितुं झटिति गुप्तशब्दपरिवर्तनं शस्यते।"
         }
       },
-      "shared": "Shared"
+      "shared": "Shared",
+      "password_copied": "Password copied to clipboard"
     },
     "password_generator": {
       "title": "गुप्तशब्द जनरेटर",

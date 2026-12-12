@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
+import { copyToClipboard } from "@/utils/content";
 import { generatePassword as generateRandomPassword } from "../utils/generate-password";
 import zxcvbn from "zxcvbn";
 import diceware from "diceware-generator";
@@ -129,7 +130,7 @@ export default function PasswordGenerator({
 
 	const handleCopy = async () => {
 		if (!password) return;
-		await navigator.clipboard.writeText(password);
+		await copyToClipboard(password);
 		toast.add({
 			title: t("tools.password_generator.copied"),
 			type: "success",

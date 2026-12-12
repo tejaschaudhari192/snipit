@@ -325,7 +325,9 @@
         "importing": "আমদানি করা হচ্ছে...",
         "stop": "থামো",
         "snipit_json": "স্নপিট ভল্ট (JSON)",
-        "snipit_export_desc": "দয়া করে আপনার স্নপিট ভল্ট JSON এক্সপোর্ট ফাইল নির্বাচন করুন"
+        "snipit_export_desc": "দয়া করে আপনার স্নপিট ভল্ট JSON এক্সপোর্ট ফাইল নির্বাচন করুন",
+        "select_file_title": "Parse Import File",
+        "importing_title": "Encrypt & Sync to Vault"
       },
       "username": "ব্যবহারকারীর নাম",
       "password": "পাসওয়ার্ড",
@@ -558,7 +560,8 @@
           "critical_desc": "লঙ্ঘন প্রশমিত করার জন্য অবিলম্বে পাসওয়ার্ড আপডেট করার পরামর্শ দেওয়া হয়।"
         }
       },
-      "shared": "Shared"
+      "shared": "Shared",
+      "password_copied": "Password copied to clipboard"
     },
     "password_generator": {
       "title": "পাসওয়ার্ড জেনারেটর",
