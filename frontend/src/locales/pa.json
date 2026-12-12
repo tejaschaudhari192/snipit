@@ -558,10 +558,14 @@
           "warning_desc": "ਦੁਬਾਰਾ ਵਰਤੇ ਜਾਂ ਕਮਜ਼ੋਰ ਪਾਸਵਰਡਾਂ ਨੂੰ ਬਦਲਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ।",
           "critical_label": "ਖ਼ਤਰਨਾਕ",
           "critical_desc": "ਸੁਰੱਖਿਆ ਖਾਮੀਆਂ ਤੋਂ ਬਚਣ ਲਈ ਤੁਰੰਤ ਪਾਸਵਰਡ ਬਦਲਣ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।"
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "ਪਾਸਵਰਡ ਜਨਰੇਟਰ",

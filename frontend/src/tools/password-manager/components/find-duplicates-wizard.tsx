@@ -24,6 +24,7 @@ import { useAppDispatch } from "@/tools/password-manager/store";
 import { MergeItemsModal } from "./merge-items-modal";
 import { deleteItem } from "@/tools/password-manager/store/thunks";
 import { handleEdit } from "@/tools/password-manager/store/password-slice";
+import { detectDuplicateGroups } from "../utils/vault-hygiene";
 
 interface FindDuplicatesWizardProps {
 	isOpen: boolean;
@@ -59,38 +60,7 @@ export function FindDuplicatesWizard({
 		// Analyze duplicates
 		const analyze = async () => {
 			setIsAnalyzing(true);
-
-			// 1. Group items by key (title + url + username)
-			const groups = new Map<string, PasswordItem[]>();
-
-			items.forEach((item) => {
-				const type = item.itemType || "login";
-				const title = (item.title || "").toLowerCase().trim();
-				const url = (
-					item.url ||
-					item.metadata?.url ||
-					item.metadata?.website ||
-					""
-				)
-					.toLowerCase()
-					.trim();
-				const username = (
-					item.username ||
-					item.metadata?.username ||
-					""
-				)
-					.toLowerCase()
-					.trim();
-				const email = (item.metadata?.email || "").toLowerCase().trim();
-
-				const key = `${type}||${title}||${url}||${username}||${email}`;
-				if (!groups.has(key)) groups.set(key, []);
-				groups.get(key)!.push(item);
-			});
-
-			const duplicates = Array.from(groups.values()).filter(
-				(g) => g.length > 1,
-			);
+			const duplicates = detectDuplicateGroups(items);
 
 			let autoMerged = 0;
 			const conflictsToReview: PasswordItem[][] = [];

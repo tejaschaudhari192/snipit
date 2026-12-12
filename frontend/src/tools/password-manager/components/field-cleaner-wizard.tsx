@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/trace";
 import { useAppDispatch } from "@/tools/password-manager/store";
 import { persistItem } from "@/tools/password-manager/store/thunks";
+import { detectFieldIssues } from "../utils/vault-hygiene";
 
 interface FieldCleanerWizardProps {
 	isOpen: boolean;
@@ -55,24 +56,7 @@ export function FieldCleanerWizard({
 
 		const analyze = async () => {
 			setIsAnalyzing(true);
-
-			// Simple email regex for detection
-			const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-			const detected = items.filter((item) => {
-				if (item.itemType && item.itemType !== "login") return false;
-				if (!item.username) return false;
-
-				// If it looks like an email and metadata.email isn't already that email
-				if (emailRegex.test(item.username)) {
-					const existingEmail = item.metadata?.email;
-					if (!existingEmail || existingEmail !== item.username) {
-						return true;
-					}
-				}
-				return false;
-			});
-
+			const detected = detectFieldIssues(items);
 			setIssues(detected);
 			setIsAnalyzing(false);
 			if (detected.length === 0) {

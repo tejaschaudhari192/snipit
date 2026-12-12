@@ -1,6 +1,8 @@
 import { cn } from "cn";
 import { useTranslation } from "react-i18next";
 import { ShieldCheck, ShieldAlert, AlertTriangle } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 
 interface SecurityGaugeProps {
 	score: number; // 0 - 100
@@ -17,20 +19,22 @@ export function SecurityGauge({
 }: SecurityGaugeProps) {
 	const { t } = useTranslation();
 
-	// Circular gauge stroke calculations
-	const size = 140;
+	const safeScore = Number.isFinite(score)
+		? Math.max(0, Math.min(100, Math.round(score)))
+		: 0;
+	const size = 128;
 	const strokeWidth = 10;
 	const radius = (size - strokeWidth) / 2;
 	const circumference = 2 * Math.PI * radius;
-	const strokeDashoffset = circumference - (score / 100) * circumference;
+	const strokeDashoffset = circumference - (safeScore / 100) * circumference;
 
 	const getStatusConfig = () => {
 		switch (status) {
 			case "excellent":
 				return {
-					color: "text-emerald-500",
+					color: "text-emerald-600 dark:text-emerald-400",
 					strokeColor: "#10b981",
-					bgStroke: "rgba(16, 185, 129, 0.15)",
+					dotColor: "bg-emerald-500",
 					label: t(
 						"tools.password_manager.dashboard_view.gauge.excellent_label",
 					),
@@ -41,9 +45,9 @@ export function SecurityGauge({
 				};
 			case "good":
 				return {
-					color: "text-blue-500",
+					color: "text-blue-600 dark:text-blue-400",
 					strokeColor: "#3b82f6",
-					bgStroke: "rgba(59, 130, 246, 0.15)",
+					dotColor: "bg-blue-500",
 					label: t(
 						"tools.password_manager.dashboard_view.gauge.good_label",
 					),
@@ -54,9 +58,9 @@ export function SecurityGauge({
 				};
 			case "warning":
 				return {
-					color: "text-amber-500",
+					color: "text-amber-600 dark:text-amber-400",
 					strokeColor: "#f59e0b",
-					bgStroke: "rgba(245, 158, 11, 0.15)",
+					dotColor: "bg-amber-500",
 					label: t(
 						"tools.password_manager.dashboard_view.gauge.warning_label",
 					),
@@ -68,9 +72,9 @@ export function SecurityGauge({
 			case "critical":
 			default:
 				return {
-					color: "text-rose-500",
+					color: "text-rose-600 dark:text-rose-400",
 					strokeColor: "#f43f5e",
-					bgStroke: "rgba(244, 63, 94, 0.15)",
+					dotColor: "bg-rose-500",
 					label: t(
 						"tools.password_manager.dashboard_view.gauge.critical_label",
 					),
@@ -83,95 +87,82 @@ export function SecurityGauge({
 	};
 
 	const config = getStatusConfig();
-	const Icon = config.icon;
+	const StatusIcon = config.icon;
 
 	return (
 		<div
 			className={cn(
-				"flex flex-col sm:flex-row items-center gap-6 p-6 rounded-2xl bg-card border border-border/70 shadow-xs",
+				"flex flex-col sm:flex-row items-center gap-6",
 				className,
 			)}
 		>
 			{/* Circular Gauge */}
-			<div className="relative shrink-0 flex items-center justify-center">
+			<div className="relative flex items-center justify-center shrink-0">
 				<svg
 					width={size}
 					height={size}
-					className="transform -rotate-90 origin-center"
+					className="-rotate-90 transform"
 				>
-					{/* Background Circle */}
 					<circle
 						cx={size / 2}
 						cy={size / 2}
 						r={radius}
-						stroke={config.bgStroke}
-						strokeWidth={strokeWidth}
 						fill="transparent"
+						stroke="currentColor"
+						strokeWidth={strokeWidth}
+						className="text-muted/40"
 					/>
-					{/* Progress Circle */}
 					<circle
 						cx={size / 2}
 						cy={size / 2}
 						r={radius}
+						fill="transparent"
 						stroke={config.strokeColor}
 						strokeWidth={strokeWidth}
 						strokeDasharray={circumference}
 						strokeDashoffset={strokeDashoffset}
 						strokeLinecap="round"
-						fill="transparent"
-						className="transition-all duration-1000 ease-out"
+						className="transition-all duration-700 ease-out"
 					/>
 				</svg>
-
-				{/* Center Content */}
-				<div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-					<span className="text-3xl font-extrabold text-foreground tracking-tight">
-						{score}
-						<span className="text-sm font-semibold text-muted-foreground">
-							%
-						</span>
+				<div className="absolute inset-0 flex flex-col items-center justify-center">
+					<span className="text-3xl font-bold tabular-nums tracking-tight text-foreground">
+						{safeScore}
 					</span>
-					<span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-						{t("tools.password_manager.dashboard_view.gauge.score")}
+					<span className="text-[11px] font-medium text-muted-foreground">
+						/ 100
 					</span>
 				</div>
 			</div>
 
-			{/* Health Description & Status */}
-			<div className="flex-1 text-center sm:text-left space-y-1.5">
-				<div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-muted/60 border border-border/80">
-					<Icon className={cn("w-3.5 h-3.5", config.color)} />
-					<span className={config.color}>{config.label}</span>
+			{/* Status & Progress */}
+			<div className="flex-1 min-w-0 space-y-2.5 text-center sm:text-left">
+				<div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+					<Badge variant="outline" className="gap-1.5 font-medium">
+						<span
+							className={cn(
+								"h-1.5 w-1.5 rounded-full",
+								config.dotColor,
+							)}
+						/>
+						<StatusIcon
+							className={cn("w-3.5 h-3.5", config.color)}
+						/>
+						<span>{config.label}</span>
+					</Badge>
+					<span className="text-xs text-muted-foreground tabular-nums">
+						{t(
+							"tools.password_manager.dashboard_view.gauge.passwords_audited",
+							{ count: totalEvaluated },
+						)}
+					</span>
 				</div>
 
-				<h3 className="text-lg font-bold text-foreground">
-					{t(
-						"tools.password_manager.dashboard_view.gauge.rating_title",
-					)}
-				</h3>
-				<p className="text-xs text-muted-foreground leading-relaxed max-w-md">
+				<p className="text-xs text-muted-foreground leading-relaxed">
 					{config.desc}
 				</p>
 
-				<div className="pt-2 flex items-center gap-4 text-xs text-muted-foreground justify-center sm:justify-start">
-					<span>
-						<strong className="text-foreground font-semibold">
-							{totalEvaluated}
-						</strong>{" "}
-						{t(
-							"tools.password_manager.dashboard_view.gauge.passwords_audited",
-							{
-								count: totalEvaluated,
-							},
-						)}
-					</span>
-					<span>•</span>
-					<span>
-						{t(
-							"tools.password_manager.dashboard_view.gauge.zero_knowledge_verification",
-						)}
-					</span>
-				</div>
+				<Progress value={safeScore} className="h-1.5 w-full" />
 			</div>
 		</div>
 	);

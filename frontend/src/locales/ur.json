@@ -558,10 +558,14 @@
           "warning_desc": "دوبارہ استعمال شدہ یا کمزور پاس ورڈز کو تبدیل کیا جانا چاہیے۔",
           "critical_label": "خطرناک حد تک کمزور",
           "critical_desc": "سیکیورٹی خلاف ورزیوں سے بچنے کے لیے فوری طور پر پاس ورڈ تبدیل کرنے کی سفارش کی جاتی ہے۔"
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "پاس ورڈ جنریٹر",

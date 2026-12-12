@@ -558,10 +558,14 @@
           "warning_desc": "மீண்டும் பயன்படுத்தப்பட்ட அல்லது பலவீனமான கடவுச்சொற்களை மாற்ற வேண்டும்.",
           "critical_label": "ஆபத்தானது",
           "critical_desc": "பாதுகாப்பு மீறல்களைத் தவிர்க்க உடனடியாக கடவுச்சொற்களை மாற்ற பரிந்துரைக்கப்படுகிறது."
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "கடவுச்சொல் ஜெனரேட்டர்",

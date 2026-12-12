@@ -557,10 +557,14 @@
           "warning_desc": "複数の再利用または脆弱なパスワードをローテーションする必要があります。",
           "critical_label": "脆弱",
           "critical_desc": "侵害を軽減するために、パスワードを即時更新することをお勧めします。"
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "パスワードジェネレーター",

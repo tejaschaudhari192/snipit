@@ -558,10 +558,14 @@
           "warning_desc": "വീണ്ടും ഉപയോഗിച്ചതോ ദുർബലമായതോ ആയ പാസ്‌വേഡുകൾ മാറ്റേണ്ടതുണ്ട്.",
           "critical_label": "അപകടസാധ്യത",
           "critical_desc": "സുരക്ഷാ വീഴ്ചകൾ തടയുന്നതിന് ഉടനടി പാസ്‌വേഡ് മാറ്റാൻ ശുപാർശ ചെയ്യുന്നു."
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "പാസ്‌വേഡ് ജനറേറ്റർ",

@@ -552,7 +552,8 @@
           "warning_desc": "Multiple reused or weak passwords should be rotated.",
           "critical_label": "Vulnerable",
           "critical_desc": "Immediate password updates recommended to mitigate breaches."
-        }
+        },
+        "show_more": "Show more"
       },
       "card_number": "Card Number",
       "cred_file_name": "Credential File Name",
@@ -561,7 +562,10 @@
       "search_or_create_folder": "Search or create folder...",
       "no_folders_found": "No folders found",
       "create_folder_named": "Create folder \"{{name}}\"",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "Password Generator",

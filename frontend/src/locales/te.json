@@ -558,10 +558,14 @@
           "warning_desc": "పునర్వినియోగించబడిన లేదా బలహీనమైన పాస్‌వర్డ్‌లను మార్చాలి.",
           "critical_label": "ప్రమాదకరమైనది",
           "critical_desc": "ఉల్లంఘనలను నివారించడానికి వెంటనే పాస్‌వర్డ్‌లను మార్చడం సిఫార్సు చేయబడింది."
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "పాస్‌వర్డ్ జెనరేటర్",

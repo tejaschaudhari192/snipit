@@ -558,10 +558,14 @@
           "warning_desc": "ಮರುಬಳಕೆಯಾದ ಅಥವಾ ದುರ್ಬಲ ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಬೇಕು.",
           "critical_label": "ದುರ್ಬಲ ಸ್ಥಿತಿ",
           "critical_desc": "ಉಲ್ಲಂಘನೆಗಳನ್ನು ತಡೆಗಟ್ಟಲು ತಕ್ಷಣದ ಪಾಸ್‌ವರ್ಡ್ ನವೀಕರಣಗಳನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ."
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "ಪಾಸ್ವರ್ಡ್ ಜನರೇಟರ್",

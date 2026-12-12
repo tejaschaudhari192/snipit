@@ -559,10 +559,14 @@
           "warning_desc": "पुनःप्रयुक्ताः दुर्बलाः वा गुप्तशब्दाः परिवर्तनीयाः।",
           "critical_label": "सङ्कटापन्नम्",
           "critical_desc": "सुरक्षाभङ्गं निवारयितुं झटिति गुप्तशब्दपरिवर्तनं शस्यते।"
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "गुप्तशब्द जनरेटर",

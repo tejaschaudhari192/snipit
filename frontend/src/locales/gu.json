@@ -558,10 +558,14 @@
           "warning_desc": "બહુવિધ પુનઃઉપયોગી અથવા નબળા પાસવર્ડ્સ ફેરવવા જોઈએ.",
           "critical_label": "સંવેદનશીલ",
           "critical_desc": "ઉલ્લંઘન ઘટાડવા માટે તાત્કાલિક પાસવર્ડ અપડેટની ભલામણ કરવામાં આવે છે."
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "પાસવર્ડ જનરેટર",

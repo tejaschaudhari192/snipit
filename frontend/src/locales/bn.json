@@ -558,10 +558,14 @@
           "warning_desc": "একাধিক পুনঃব্যবহৃত বা দুর্বল পাসওয়ার্ড ঘোরানো উচিত।",
           "critical_label": "দুর্বল",
           "critical_desc": "লঙ্ঘন প্রশমিত করার জন্য অবিলম্বে পাসওয়ার্ড আপডেট করার পরামর্শ দেওয়া হয়।"
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "পাসওয়ার্ড জেনারেটর",

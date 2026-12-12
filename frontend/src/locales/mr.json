@@ -558,10 +558,14 @@
           "warning_desc": "पुन्हा वापरलेले किंवा कमकुवत पासवर्ड बदलले पाहिजेत.",
           "critical_label": "असुरक्षित",
           "critical_desc": "सुरक्षा धोके टाळण्यासाठी त्वरित पासवर्ड बदलण्याची शिफारस केली जाते."
-        }
+        },
+        "show_more": "Show more"
       },
       "shared": "Shared",
-      "password_copied": "Password copied to clipboard"
+      "password_copied": "Password copied to clipboard",
+      "preview_file": "Preview File",
+      "hide_preview": "Hide Preview",
+      "failed_to_decrypt_file": "Failed to decrypt file"
     },
     "password_generator": {
       "title": "पासवर्ड जनरेटर",
