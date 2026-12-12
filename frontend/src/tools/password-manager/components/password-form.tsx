@@ -114,6 +114,11 @@ export default function PasswordForm({ onAdd, editItem }: PasswordFormProps) {
 			...(metadata.url && { url: metadata.url }),
 		};
 
+		const newSecret =
+			(rootFields as { password?: string }).password ?? metadata.apiKey;
+		const prevSecret = editItem?.password ?? editItem?.metadata?.apiKey;
+		const passwordChanged = !editItem || newSecret !== prevSecret;
+
 		const item: PasswordItem = {
 			id: editItem?.id || crypto.randomUUID(),
 			title,
@@ -126,6 +131,12 @@ export default function PasswordForm({ onAdd, editItem }: PasswordFormProps) {
 			metadata,
 			createdAt: editItem?.createdAt || now,
 			updatedAt: now,
+			passwordUpdatedAt: passwordChanged
+				? now
+				: editItem?.passwordUpdatedAt ||
+					editItem?.updatedAt ||
+					editItem?.createdAt ||
+					now,
 			...rootFields,
 		};
 		onAdd(item);

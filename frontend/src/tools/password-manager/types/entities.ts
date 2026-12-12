@@ -50,6 +50,7 @@ export interface PasswordItem {
 	attachments?: ItemAttachment[];
 	createdAt?: string;
 	updatedAt?: string;
+	passwordUpdatedAt?: string;
 }
 
 export interface CardMetadata {
@@ -82,6 +83,7 @@ export interface Folder {
 	isVirtual?: boolean;
 	createdAt?: string;
 	updatedAt?: string;
+	passwordUpdatedAt?: string;
 }
 
 export interface Collection {

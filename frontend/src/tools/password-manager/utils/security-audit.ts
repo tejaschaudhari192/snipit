@@ -118,7 +118,9 @@ export function analyzeVaultSecurity(
 		const isWeak = score <= 1 || pwd.length < 8;
 		const reuseCount = passwordUsageMap.get(pwd) || 1;
 		const isReused = reuseCount > 1;
-		const isStale = isOlderThan3Months(item.updatedAt || item.createdAt);
+		const isStale = isOlderThan3Months(
+			item.passwordUpdatedAt || item.updatedAt || item.createdAt,
+		);
 
 		const issues: string[] = [];
 		if (score === 0) issues.push("Very weak password");
